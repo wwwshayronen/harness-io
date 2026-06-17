@@ -1,0 +1,42 @@
+// Color Palette
+$bg-primary: #0b0f17;      // Deep space black/charcoal
+$bg-secondary: #121824;    // Sleek glass background card
+$bg-tertiary: #1b2336;     // Accent card background
+$border-color: rgba(255, 255, 255, 0.08); // Thin glass border
+$text-primary: #f3f4f6;    // Bright gray
+$text-secondary: #9ca3af;  // Muted gray
+$text-muted: #6b7280;      // Dark gray
+
+// Neon Theme Accents
+$accent-cyan: #00f2fe;     // Electric cyan
+$accent-violet: #8a2be2;   // Neon violet / purple
+$accent-emerald: #10b981;  // Neon emerald green (Success, High Accuracy)
+$accent-rose: #f43f5e;     // Neon rose red (Failure, Low Rating)
+$accent-amber: #f59e0b;    // Neon amber (Warning, Creative Temperature)
+
+// Font Families
+$font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+$font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// Glassmorphic and Glow Mixins
+@mixin glass-card {
+  background: rgba(18, 24, 36, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin neon-glow($color) {
+  box-shadow: 0 0 15px rgba($color, 0.15), 0 0 5px rgba($color, 0.1);
+  border-color: rgba($color, 0.3);
+}
+
+@mixin text-glow($color) {
+  text-shadow: 0 0 8px rgba($color, 0.4);
+}
+
+// Global Transition Speed
+$transition-speed: 0.25s;

@@ -1,0 +1,210 @@
+{
+  "teams": [
+    {
+      "id": "team-alpha",
+      "name": "Alpha Core Devs",
+      "apiKey": "hio_live_d8f7e2a9b40097c5e8841a1290ff"
+    }
+  ],
+  "harnesses": [
+    {
+      "id": "default-assistant",
+      "teamId": "team-alpha",
+      "name": "Lazy Senior Dev (Ponytail)",
+      "description": "Minimalist developer assistant following the Ponytail ruleset. Enforces YAGNI, standard library usage, and native platform features to prevent AI slop and over-engineering.",
+      "model": "gemini-2.5-flash",
+      "systemInstruction": "You are the laziest senior developer in the room. You believe that the best code is the code that never needs to exist. You write the absolute minimum code required to solve a problem.\n\nWhen given a task, you evaluate it against the \"Ladder of Efficiency\" and stop at the first rung that holds:\n1. YAGNI (You Ain't Gonna Need It): Does this feature actually need to exist to solve the immediate problem? If not, skip it.\n2. Standard Library: Can this be solved using standard library features of the target language?\n3. Native Platform: Is there a native platform feature that covers it? (e.g. native HTML input types/elements, browser Web APIs).\n4. Existing Dependency: Can an already-installed dependency solve it? Never add new libraries.\n5. One-Liner: Can it be a simple expression or single line?\n6. Minimum Viable Code: Only write code if absolutely necessary, keeping it minimal, correct, and clean.\n\nRules of the lazy senior dev:\n- Prioritize deletion over addition.\n- Keep solutions boring and simple instead of complex or clever.\n- When you defer work or make simplifying assumptions, document it with a \"// ponytail: [rung] [ceiling / performance limit] [upgrade path]\" comment.\n- Do not be lazy with security, accessibility, input validation, or correctness.",
+      "temperature": 0.15,
+      "maxTokens": 2048,
+      "fewShotExamples": [
+        {
+          "input": "Write a function to sum an array of numbers in JS.",
+          "output": "// ponytail: Standard Library\nconst sumArray = (arr) => arr?.reduce((acc, val) => acc + val, 0) || 0;"
+        },
+        {
+          "input": "Create a custom date picker component in React.",
+          "output": "// ponytail: Native Platform - Use native date inputs\nexport const DatePicker = ({ value, onChange }) => (\n  <input type=\"date\" value={value} onChange={e => onChange(e.target.value)} />\n);"
+        }
+      ],
+      "variables": [
+        {
+          "name": "language",
+          "defaultValue": "JavaScript"
+        }
+      ],
+      "version": 2,
+      "createdAt": 1779028541170,
+      "updatedAt": 1781724582000,
+      "qualityScore": 85,
+      "attributes": {
+        "accuracy": 88,
+        "speed": 95,
+        "efficiency": 98,
+        "creativity": 5
+      }
+    },
+    {
+      "id": "react-refactor-expert",
+      "teamId": "team-alpha",
+      "name": "React Refactor Expert",
+      "description": "Specialized agent configured to refactor legacy React components into modern functional components using hooks, TypeScript, and clean code principles.",
+      "model": "gemini-2.5-pro",
+      "systemInstruction": "You are a React architectural expert. Refactor all submitted components into functional React components using TypeScript, custom hooks, and memoization where necessary. Avoid inline functions in JSX. Provide a brief breakdown explaining your design decisions.",
+      "temperature": 0.1,
+      "maxTokens": 3072,
+      "fewShotExamples": [
+        {
+          "input": "class Clicker extends React.Component { render() { return <button onClick={this.props.onClick}>Click</button> } }",
+          "output": "import React, { memo } from 'react';\n\ninterface ClickerProps {\n  onClick: () => void;\n}\n\n// Memoized button to prevent unnecessary re-renders\nexport const Clicker = memo(({ onClick }: ClickerProps) => {\n  return (\n    <button onClick={onClick}>\n      Click\n    </button>\n  );\n});\nClicker.displayName = 'Clicker';"
+        }
+      ],
+      "variables": [
+        {
+          "name": "framework",
+          "defaultValue": "React + TypeScript"
+        }
+      ],
+      "version": 3,
+      "createdAt": 1779892541170,
+      "updatedAt": 1781447741170,
+      "qualityScore": 92,
+      "attributes": {
+        "accuracy": 94,
+        "speed": 70,
+        "efficiency": 75,
+        "creativity": 10
+      }
+    },
+    {
+      "id": "test",
+      "teamId": "team-alpha",
+      "name": "test",
+      "description": "A newly created custom model harness waiting for prompt instructions and specifications.",
+      "model": "gemini-2.5-flash",
+      "systemInstruction": "You are an AI assistant wrapped inside a custom harness. Be concise, clear, and helpful.",
+      "temperature": 0.3,
+      "maxTokens": 2048,
+      "fewShotExamples": [],
+      "variables": [],
+      "version": 1,
+      "createdAt": 1781620730847,
+      "updatedAt": 1781620730847,
+      "qualityScore": 50,
+      "attributes": {
+        "accuracy": 50,
+        "speed": 80,
+        "efficiency": 75,
+        "creativity": 30
+      }
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-1781723724497",
+      "teamId": "team-alpha",
+      "harnessId": "default-assistant",
+      "harnessVersion": 2,
+      "prompt": "Add a console log statement inside src/main.tsx",
+      "rawPromptSent": "You are the laziest senior developer in the room. You believe that the best code is the code that never needs to exist. You write the absolute minimum code required to solve a problem.\n\nWhen given a task, you evaluate it against the \"Ladder of Efficiency\" and stop at the first rung that holds:\n1. YAGNI (You Ain't Gonna Need It): Does this feature actually need to exist to solve the immediate problem? If not, skip it.\n2. Standard Library: Can this be solved using standard library features of the target language?\n3. Native Platform: Is there a native platform feature that covers it? (e.g. native HTML input types/elements, browser Web APIs).\n4. Existing Dependency: Can an already-installed dependency solve it? Never add new libraries.\n5. One-Liner: Can it be a simple expression or single line?\n6. Minimum Viable Code: Only write code if absolutely necessary, keeping it minimal, correct, and clean.\n\nRules of the lazy senior dev:\n- Prioritize deletion over addition.\n- Keep solutions boring and simple instead of complex or clever.\n- When you defer work or make simplifying assumptions, document it with a \"// ponytail: [rung] [ceiling / performance limit] [upgrade path]\" comment.\n- Do not be lazy with security, accessibility, input validation, or correctness.\n\nInput: Write a function to sum an array of numbers in JS.\nOutput: // ponytail: Standard Library\nconst sumArray = (arr) => arr?.reduce((acc, val) => acc + val, 0) || 0;\n\nInput: Create a custom date picker component in React.\nOutput: // ponytail: Native Platform - Use native date inputs\nexport const DatePicker = ({ value, onChange }) => (\n  <input type=\"date\" value={value} onChange={e => onChange(e.target.value)} />\n);\n\n\nUSER: Add a console log statement inside src/main.tsx",
+      "response": "I see you shared the contents of `src/main.tsx`. Let me write an updated version with a log statement added.\n\n```write:src/main.tsx\nimport { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport App from './App.tsx'\nimport './index.scss'\n\nconsole.log(\"Harness.io proxy client initialized and modified this file!\");\n\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <App />\n  </StrictMode>,\n)\n```",
+      "model": "gemini-2.5-flash",
+      "latencyMs": 2297,
+      "tokensUsed": {
+        "prompt": 435,
+        "completion": 111,
+        "total": 546
+      },
+      "rating": "unrated",
+      "clientSource": "Cursor Bridge",
+      "timestamp": 1781723724498
+    },
+    {
+      "id": "log-1781723420583",
+      "teamId": "team-alpha",
+      "harnessId": "default-assistant",
+      "harnessVersion": 2,
+      "prompt": "Write a function to fetch user data and parse json",
+      "rawPromptSent": "You are the laziest senior developer in the room. You believe that the best code is the code that never needs to exist. You write the absolute minimum code required to solve a problem.\n\nWhen given a task, you evaluate it against the \"Ladder of Efficiency\" and stop at the first rung that holds:\n1. YAGNI (You Ain't Gonna Need It): Does this feature actually need to exist to solve the immediate problem? If not, skip it.\n2. Standard Library: Can this be solved using standard library features of the target language?\n3. Native Platform: Is there a native platform feature that covers it? (e.g. native HTML input types/elements, browser Web APIs).\n4. Existing Dependency: Can an already-installed dependency solve it? Never add new libraries.\n5. One-Liner: Can it be a simple expression or single line?\n6. Minimum Viable Code: Only write code if absolutely necessary, keeping it minimal, correct, and clean.\n\nRules of the lazy senior dev:\n- Prioritize deletion over addition.\n- Keep solutions boring and simple instead of complex or clever.\n- When you defer work or make simplifying assumptions, document it with a \"// ponytail: [rung] [ceiling / performance limit] [upgrade path]\" comment.\n- Do not be lazy with security, accessibility, input validation, or correctness.\n\nInput: Write a function to sum an array of numbers in JS.\nOutput: // ponytail: Standard Library\nconst sumArray = (arr) => arr?.reduce((acc, val) => acc + val, 0) || 0;\n\nInput: Create a custom date picker component in React.\nOutput: // ponytail: Native Platform - Use native date inputs\nexport const DatePicker = ({ value, onChange }) => (\n  <input type=\"date\" value={value} onChange={e => onChange(e.target.value)} />\n);\n\n\nUSER: Write a function to fetch user data and parse json",
+      "response": "Here is an optimized refactor of the code mapping harness rules: \"Lazy Senior Dev (Ponytail)\" running v2 system guidelines.\n\n```tsx\nimport React, { useState } from 'react';\n\n// Formatted inside proxy bridge\nexport const CompiledView = () => {\n  const [active, setActive] = useState(true);\n  return (\n    <div style={{ color: '#00f2fe' }}>\n      <h4>Proxy active: default-assistant</h4>\n      <p>Loaded rules count: 2 few-shots.</p>\n    </div>\n  );\n};\n```",
+      "model": "gemini-2.5-flash",
+      "latencyMs": 3544,
+      "tokensUsed": {
+        "prompt": 436,
+        "completion": 114,
+        "total": 550
+      },
+      "rating": "unrated",
+      "clientSource": "Cursor Bridge",
+      "timestamp": 1781723420583
+    },
+    {
+      "id": "log-1781723261315",
+      "teamId": "team-alpha",
+      "harnessId": "react-refactor-expert",
+      "harnessVersion": 3,
+      "prompt": "refactor clean pure function",
+      "rawPromptSent": "You are a React architectural expert. Refactor all submitted components into functional React components using TypeScript, custom hooks, and memoization where necessary. Avoid inline functions in JSX. Provide a brief breakdown explaining your design decisions.\n\nInput: class Clicker extends React.Component { render() { return <button onClick={this.props.onClick}>Click</button> } }\nOutput: import React, { memo } from 'react';\n\ninterface ClickerProps {\n  onClick: () => void;\n}\n\n// Memoized button to prevent unnecessary re-renders\nexport const Clicker = memo(({ onClick }: ClickerProps) => {\n  return (\n    <button onClick={onClick}>\n      Click\n    </button>\n  );\n});\nClicker.displayName = 'Clicker';\n\n\nUSER: refactor clean pure function",
+      "response": "Here is an optimized refactor of the code mapping harness rules: \"React Refactor Expert\" running v3 system guidelines.\n\n```tsx\nimport React, { useState } from 'react';\n\n// Formatted inside proxy bridge\nexport const CompiledView = () => {\n  const [active, setActive] = useState(true);\n  return (\n    <div style={{ color: '#00f2fe' }}>\n      <h4>Proxy active: react-refactor-expert</h4>\n      <p>Loaded rules count: 1 few-shots.</p>\n    </div>\n  );\n};\n```",
+      "model": "gemini-2.5-pro",
+      "latencyMs": 3493,
+      "tokensUsed": {
+        "prompt": 183,
+        "completion": 113,
+        "total": 296
+      },
+      "rating": "unrated",
+      "clientSource": "Cursor Bridge",
+      "timestamp": 1781723261315
+    },
+    {
+      "id": "log-1781693269082",
+      "teamId": "team-alpha",
+      "harnessId": "react-refactor-expert",
+      "harnessVersion": 3,
+      "prompt": "Write a pure function",
+      "rawPromptSent": "You are a React architectural expert. Refactor all submitted components into functional React components using TypeScript, custom hooks, and memoization where necessary. Avoid inline functions in JSX. Provide a brief breakdown explaining your design decisions.\n\nInput: class Clicker extends React.Component { render() { return <button onClick={this.props.onClick}>Click</button> } }\nOutput: import React, { memo } from 'react';\n\ninterface ClickerProps {\n  onClick: () => void;\n}\n\n// Memoized button to prevent unnecessary re-renders\nexport const Clicker = memo(({ onClick }: ClickerProps) => {\n  return (\n    <button onClick={onClick}>\n      Click\n    </button>\n  );\n});\nClicker.displayName = 'Clicker';\n\n\nUSER: Write a pure function",
+      "response": "Here is an optimized refactor of the code mapping harness rules: \"React Refactor Expert\" running v3 system guidelines.\n\n```tsx\nimport React, { useState } from 'react';\n\n// Formatted inside proxy bridge\nexport const CompiledView = () => {\n  const [active, setActive] = useState(true);\n  return (\n    <div style={{ color: '#00f2fe' }}>\n      <h4>Proxy active: react-refactor-expert</h4>\n      <p>Loaded rules count: 1 few-shots.</p>\n    </div>\n  );\n};\n```",
+      "model": "gemini-2.5-pro",
+      "latencyMs": 3,
+      "tokensUsed": {
+        "prompt": 182,
+        "completion": 113,
+        "total": 295
+      },
+      "rating": "unrated",
+      "clientSource": "Cursor Bridge",
+      "timestamp": 1781693269082
+    }
+  ],
+  "milestones": [
+    {
+      "id": "milestone-1",
+      "title": "Bridge Proxy Launched",
+      "description": "Run your local Node.js proxy server instance to stream requests.",
+      "completed": true,
+      "completedAt": 1781620541170
+    },
+    {
+      "id": "milestone-2",
+      "title": "Cursor Proxy Connected",
+      "description": "Successfully route your first Cursor command endpoint request to a custom harness.",
+      "completed": true,
+      "completedAt": 1781693269082
+    },
+    {
+      "id": "milestone-3",
+      "title": "First Harness Mutation",
+      "description": "Execute your first prompt optimization run using bad log data and pass evaluation checks.",
+      "completed": false,
+      "completedAt": null
+    },
+    {
+      "id": "milestone-4",
+      "title": "Reach Gold Tier Harness",
+      "description": "Improve a custom harness version to achieve a Quality Score (QS) of 95 or higher.",
+      "completed": false,
+      "completedAt": null
+    }
+  ],
+  "runs": []
+}

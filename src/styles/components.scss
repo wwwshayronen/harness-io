@@ -1,0 +1,315 @@
+@import 'variables';
+
+// Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all $transition-speed ease;
+  border: 1px solid transparent;
+
+  &.btn-primary {
+    background: linear-gradient(135deg, $accent-violet, darken($accent-violet, 15%));
+    color: white;
+    box-shadow: 0 4px 14px rgba($accent-violet, 0.3);
+
+    &:hover {
+      background: linear-gradient(135deg, lighten($accent-violet, 5%), darken($accent-violet, 10%));
+      box-shadow: 0 6px 20px rgba($accent-violet, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  &.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: $text-primary;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+  }
+
+  &.btn-outline-cyan {
+    background: transparent;
+    border: 1px solid rgba($accent-cyan, 0.3);
+    color: $accent-cyan;
+
+    &:hover {
+      background: rgba($accent-cyan, 0.05);
+      border-color: $accent-cyan;
+      box-shadow: 0 0 10px rgba($accent-cyan, 0.2);
+    }
+  }
+
+  &.btn-danger {
+    background: rgba($accent-rose, 0.1);
+    border: 1px solid rgba($accent-rose, 0.3);
+    color: $accent-rose;
+
+    &:hover {
+      background: rgba($accent-rose, 0.2);
+      border-color: $accent-rose;
+      box-shadow: 0 0 10px rgba($accent-rose, 0.2);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// Sidebar Navigation
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(11, 15, 23, 0.85);
+  border-right: 1px solid $border-color;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: $text-primary;
+    background: linear-gradient(135deg, $accent-cyan, $accent-violet);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 0.5px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: $text-secondary;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all $transition-speed ease;
+      cursor: pointer;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: $text-primary;
+      }
+
+      &.active {
+        background: rgba($accent-violet, 0.15);
+        color: $accent-cyan;
+        border-left: 3px solid $accent-cyan;
+        padding-left: 13px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+// Header
+.header {
+  height: 70px;
+  position: fixed;
+  top: 0;
+  left: 260px;
+  right: 0;
+  background: rgba(11, 15, 23, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 90;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+// Input Fields
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-secondary;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  textarea,
+  select {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 12px;
+    color: $text-primary;
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    transition: all $transition-speed ease;
+
+    &:focus {
+      outline: none;
+      border-color: $accent-cyan;
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 10px rgba($accent-cyan, 0.15);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    font-family: $font-mono;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+// Performance Meter
+.performance-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .meter-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $text-secondary;
+
+    .meter-label {
+      color: $text-primary;
+      font-weight: 600;
+    }
+  }
+
+  .meter-bar-bg {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+
+    .meter-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &.fill-cyan {
+        background: linear-gradient(90deg, $accent-cyan, lighten($accent-cyan, 15%));
+        box-shadow: 0 0 8px rgba($accent-cyan, 0.4);
+      }
+      &.fill-violet {
+        background: linear-gradient(90deg, $accent-violet, lighten($accent-violet, 15%));
+        box-shadow: 0 0 8px rgba($accent-violet, 0.4);
+      }
+      &.fill-emerald {
+        background: linear-gradient(90deg, $accent-emerald, lighten($accent-emerald, 15%));
+        box-shadow: 0 0 8px rgba($accent-emerald, 0.4);
+      }
+      &.fill-amber {
+        background: linear-gradient(90deg, $accent-amber, lighten($accent-amber, 15%));
+        box-shadow: 0 0 8px rgba($accent-amber, 0.4);
+      }
+    }
+  }
+}
+
+// Code Blocks
+.code-block-wrapper {
+  background: #06090f;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: $font-mono;
+  font-size: 0.85rem;
+
+  .code-block-header {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 8px 16px;
+    border-bottom: 1px solid $border-color;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: $text-secondary;
+    font-size: 0.75rem;
+
+    .copy-btn {
+      background: transparent;
+      border: none;
+      color: $text-secondary;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color $transition-speed ease;
+
+      &:hover {
+        color: $accent-cyan;
+      }
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+}
